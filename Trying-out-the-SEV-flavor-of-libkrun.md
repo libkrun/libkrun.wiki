@@ -90,3 +90,21 @@ Execute the `sev-attest` binary passing the disk image as first argument, and th
 cd libkrun/examples
 ./sev-attest disk-nginx-tls.raw http://127.0.0.1:8080
 ```
+
+# Troubleshooting
+
+### Executing one the examples fails with `error while loading shared libraries: libkrun.so: cannot open shared object file: No such file or directory`
+
+Make sure the libraries were installed into a location that's included among the default search paths of the dynamic loader. For example, if you have installed the libraries in the `/usr/local` prefix, you might need to export the `LD_LIBRARY_PATH` environment variable pointing to `/usr/local/lib64`:
+
+```
+export LD_LIBRARY_PATH=/usr/local/lib64
+```
+
+### Executing one the examples fails with `Building the microVM failed: Internal(Vm(SecVirtInit(OpenFirmware(Os { code: 13, kind: PermissionDenied, message: "Permission denied" }))))`
+
+If you're running the example as an unprivileged, you might need to adjust the permissions of the `/dev/sev` node. A simple (but insecure, use only on a test machine) way of doing this is:
+
+```
+sudo chmod go+rw /dev/sev
+```
