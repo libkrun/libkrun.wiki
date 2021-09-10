@@ -2,6 +2,36 @@
 
 If you have an SEV-capable machine (that is, on that's equipped with a CPU from the AMD Naples, Rome or Milan series), you can give the SEV flavor a try by following this instructions.
 
+# Ensuring the host is ready to run SEV guests
+
+Before installing any components, it's generally a good idea to use the [sevctl](https://github.com/enarx/sevctl) to ensure the host is ready to run SEV guests:
+
+```
+$ ./target/debug/sevctl ok
+[ PASS ] - AMD CPU
+[ PASS ]   - Microcode support
+[ PASS ]   - Secure Memory Encryption (SME)
+[ PASS ]   - Secure Encrypted Virtualization (SEV)
+[ PASS ]     - Encrypted State (SEV-ES)
+[ FAIL ]     - Secure Nested Paging (SEV-SNP)
+[ SKIP ]       - VM Permission Levels
+[ SKIP ]         - Number of VMPLs
+[ PASS ]     - Physical address bit reduction: 47
+[ PASS ]     - C-bit location: 15
+[ PASS ]     - Number of encrypted guests supported simultaneously: 15
+[ PASS ]     - Minimum ASID value for SEV-enabled, SEV-ES disabled guest: 8
+[ PASS ]     - SEV enabled in KVM: enabled
+[ PASS ]     - Reading /dev/sev: /dev/sev readable
+[ PASS ]     - Writing /dev/sev: /dev/sev writable
+[ PASS ]   - Page flush MSR
+[ PASS ] - KVM supported: API version: 12
+[ PASS ] - Memlock resource limit: Soft: 4294967296 | Hard: 4294967296
+error: One or more tests in sevctl-ok reported a failure
+caused by: invalid data
+```
+
+It's fine is `sevctl` indicates a failure on `SEV-ES` and/or `SEV-SNP`, as we'll be using just plain SEV.
+
 # Installing the components
 
 ## Building and installing libkrunfw-SEV
