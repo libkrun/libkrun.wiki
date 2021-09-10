@@ -13,18 +13,26 @@ git clone https://github.com/containers/libkrunfw
 cd libkrunfw
 git checkout amdsev
 make -j8
-make install
+sudo make install
 ```
 
 ## Building and installing libkrun-SEV
 
 This will build the SEV flavor of the libkrun library itself and the examples included with it.
 
+```## Running the example without remote attestation
+
+Execute the `sev-noattest` binary passing the disk image as first argument, the LUKS passphrase as the second, and lastly the workload entry point (the first binary to be executed in the VM):
+
 ```
+cd libkrun/examples
+./sev-noattest disk-nginx-tls.raw mysecretpassphrase /bin/sh
+```
+
 git clone https://github.com/containers/libkrun
 cd libkrun
 make SEV=1
-make install
+sudo make install
 cd examples
 make SEV=1
 ```
