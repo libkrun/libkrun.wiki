@@ -33,7 +33,7 @@ make SEV=1
 
 This builds a simple example of an attestation server. This attestation server, in addition of verifying the contents of the guest, will be the one generating and sending the pre-encrypted LUKS passphrase and kernel command line (which includes the workload entry point, that is, the first binary to be executed inside the guest).
 
-The attestation server can be build and run on the same machine where libkrun-SEV is going to be used to run SEV guests, or on a different one, doing the attestation over the network (HTTP). The only requirement, if you intend to use a different machine, is that this one must also have a copy of the libkrunfw library. You can either build it, following the same instructions as for the SEV machine, or just copy it to a directory that will be search for libraries (i.e., `/usr/local/lib64`, or any other directory as long it's specified in the `LD_LIBRARY_PATH` environment variable).
+The attestation server can be build and run on the same machine where libkrun-SEV is going to be used to run SEV guests, or on a different one, doing the attestation over the network (HTTP). The only requirement, if you intend to use a different machine, is that this one must also have a copy of the `libkrunfw` library. You can either build it, following the same instructions as for the SEV machine, or just copy it to a directory that will be search for libraries (i.e., `/usr/local/lib64`, or any other directory as long it's specified in the `LD_LIBRARY_PATH` environment variable).
 
 ```
 git clone https://github.com/slp/sev-attestation-server
@@ -58,7 +58,7 @@ gunzip disk-nginx-tls.raw.gz
 
 ### Using the disk-fedora.raw image (LUKS2 with AEAD)
 
-This image is based on a Fedora 34 OCI image:
+This image is based on the Fedora 34 OCI image:
 
 ```
 curl -OL https://github.com/slp/sev-disk-images/raw/main/disk-fedora.raw.gz
@@ -75,9 +75,9 @@ You need to start the remote attestation server, indicating at least the LUKS pa
 ./target/release/attestation-server -p mysecretpassphrase -e /bin/sh
 ````
 
-### Running the "sev-attest"
+### Running the "sev-attest" example
 
-Execute the _sev-attest_ binary passing the disk image as first argument, and the base URL of the attestation server as the second:
+Execute the `sev-attest` binary passing the disk image as first argument, and the base URL of the attestation server as the second:
 
 ```
 cd libkrun/examples
@@ -86,7 +86,7 @@ cd libkrun/examples
 
 ## Running the example without remote attestation
 
-Execute the _sev-noattest_ binary passing the disk image as first argument, the LUKS passphrase as the second, and lastly the workload entry point (the first binary to be executed in the VM):
+Execute the `sev-noattest` binary passing the disk image as first argument, the LUKS passphrase as the second, and lastly the workload entry point (the first binary to be executed in the VM):
 
 ```
 cd libkrun/examples
