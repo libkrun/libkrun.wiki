@@ -109,7 +109,7 @@ cd libkrun/examples
 You need to start the remote attestation server, indicating at least the LUKS passphrase and the workload entry point (the first binary to be executed inside the guest) as command line arguments. You can also specify the port to listen for connections (8080 by default):
 
 ```
-./target/release/attestation-server -p mysecretpassphrase -e /bin/sh
+./target/release/sev-attestation-server -p mysecretpassphrase -e /bin/sh
 ````
 
 ### Running the "sev-attest" example
