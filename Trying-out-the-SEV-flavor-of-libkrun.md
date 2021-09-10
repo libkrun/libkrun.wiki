@@ -108,3 +108,20 @@ If you're running the example as an unprivileged, you might need to adjust the p
 ```
 sudo chmod go+rw /dev/sev
 ```
+
+### Executing one the examples fails with "_Building the microVM failed: SecureVirtPrepare(SecVirtPrepare(MemoryEncryptRegion))_"
+
+Check in `dmesg` if you have a message like this:
+
+```
+SEV: 524288 locked pages exceed the lock limit of 16
+```
+
+If that's the case, you need to edit `/etc/security/limits.conf`, and set up both a large enough (`4194304` should do the trick) `hard` and `soft` memory lock (`memlock`) limit. This is an example doing exactly that for the user `slp`:
+
+```
+slp             hard    memlock         4194304
+slp             soft    memlock         4194304
+```
+
+After editing the file, you'll need to log out and log in again to ensure the new limits have been applied.
