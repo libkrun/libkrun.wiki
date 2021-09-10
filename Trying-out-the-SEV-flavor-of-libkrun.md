@@ -1,5 +1,3 @@
-# Trying out the SEV flavor of libkrun
-
 If you have an SEV-capable machine (that is, on that's equipped with a CPU from the AMD Naples, Rome or Milan series), you can give the SEV flavor a try by following this instructions.
 
 # Ensuring the host is ready to run SEV guests
