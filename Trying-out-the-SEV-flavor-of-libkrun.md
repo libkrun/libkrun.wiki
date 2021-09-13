@@ -86,7 +86,7 @@ gunzip disk-nginx-tls.raw.gz
 
 ### Using the disk-fedora.raw image (LUKS2+AEAD with passphrase "mysecretpassphrase")
 
-This image is based on the Fedora 34 OCI image:
+This image is based on the [Fedora 34 OCI image](https://registry.fedoraproject.org/repo/fedora/tags/):
 
 ```
 curl -OL https://github.com/slp/sev-disk-images/raw/main/disk-fedora.raw.gz
