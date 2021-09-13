@@ -80,8 +80,7 @@ The steps required to build a disk image encrypted with LUKS or LUKS2 is outside
 This image is based on the [NGINX container image](https://hub.docker.com/_/nginx):
 
 ```
-curl -OL https://github.com/slp/sev-disk-images/raw/main/disk-nginx-tls.raw.gz
-gunzip disk-nginx-tls.raw.gz
+curl -OL https://github.com/slp/sev-disk-images/raw/main/disk-nginx-tls.raw
 ```
 
 ### Using the disk-fedora.raw image (LUKS2+AEAD with passphrase "mysecretpassphrase")
@@ -89,8 +88,7 @@ gunzip disk-nginx-tls.raw.gz
 This image is based on the [Fedora 34 OCI image](https://registry.fedoraproject.org/repo/fedora/tags/):
 
 ```
-curl -OL https://github.com/slp/sev-disk-images/raw/main/disk-fedora.raw.gz
-gunzip disk-fedora.raw.gz
+curl -OL https://github.com/slp/sev-disk-images/raw/main/disk-fedora.raw
 ```
 ## Running the example without remote attestation
 
