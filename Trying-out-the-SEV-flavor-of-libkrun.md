@@ -73,23 +73,14 @@ cargo build --release
 
 ## Obtaining a disk image encrypted with LUKS or LUKS2
 
-The steps required to build a disk image encrypted with LUKS or LUKS2 is outside the scope of this documents, [this repository] contains a couple of disk images you can use for testing purposes.
+The steps required to build a disk image encrypted with LUKS or LUKS2 is outside the scope of this documents, but I've prepared a couple of encrypted images for testing and demonstration purposes:
 
-### Using the disk-nginx-tls.raw image (LUKS1 with passphrase "mysecretpassphrase")
+- [disk-nginx-tls.raw](https://drive.google.com/file/d/1MoIntCyNS4M3IMpAiHir7Nx4MxmeOJom/view?usp=sharing) (LUKS1 with passphrase "mysecretpassphrase")
+  - This image is based on the [NGINX container image](https://hub.docker.com/_/nginx)
 
-This image is based on the [NGINX container image](https://hub.docker.com/_/nginx):
+- [disk-fedora.raw](https://drive.google.com/file/d/1Bmkm8g-JhNgNjT5bcSQKW2-3jz0AoSwF/view?usp=sharing) (LUKS2+AEAD with passphrase "mysecretpassphrase")
+  - This image is based on the [Fedora 34 container image](https://registry.fedoraproject.org/repo/fedora/tags/)
 
-```
-curl -OL https://github.com/slp/sev-disk-images/raw/main/disk-nginx-tls.raw
-```
-
-### Using the disk-fedora.raw image (LUKS2+AEAD with passphrase "mysecretpassphrase")
-
-This image is based on the [Fedora 34 OCI image](https://registry.fedoraproject.org/repo/fedora/tags/):
-
-```
-curl -OL https://github.com/slp/sev-disk-images/raw/main/disk-fedora.raw
-```
 ## Running the example without remote attestation
 
 Execute the `sev-noattest` binary passing the disk image as first argument, the LUKS passphrase as the second, and lastly the workload entry point (the first binary to be executed in the VM):
