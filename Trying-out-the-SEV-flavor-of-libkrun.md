@@ -99,6 +99,14 @@ You need to start the remote attestation server, indicating at least the LUKS pa
 ./target/release/sev-attestation-server -p mysecretpassphrase -e /bin/sh
 ````
 
+### Starting the remote attestation server with SEV-ES
+
+If you want to request the VM to enable `SEV-ES` instead of plain `SEV`, just add the `-s` flag: 
+
+```
+./target/release/sev-attestation-server -p mysecretpassphrase -e /bin/sh -s
+````
+
 ### Running the "sev-attest" example
 
 Execute the `sev-attest` binary passing the disk image as first argument, and the base URL of the attestation server as the second:
